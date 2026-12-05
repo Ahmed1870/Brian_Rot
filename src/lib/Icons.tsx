@@ -1,0 +1,40 @@
+import React from 'react';
+export type IconKind = 'paste' | 'cut' | 'copy' | 'brush' | 'cf' | 'table' | 'styles' | 'insert' | 'delete' | 'format' | 'sum' | 'fill' | 'clear' | 'sort' | 'find' | 'al' | 'ac' | 'ar' | 'wrap' | 'merge' | 'dollar' | 'pct' | 'comma' | 'border' | 'fillc' | 'fontc' | 'save' | 'undo' | 'redo' | 'search' | 'fx';
+export const Ico: React.FC<{ k: IconKind; s?: number }> = ({ k, s = 20 }) => {
+  const st = { stroke: '#444', strokeWidth: 1.4, fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
+  let g: React.ReactNode = null;
+  switch (k) {
+    case 'paste': g = <><rect x="4" y="5" width="12" height="13" rx="1.5" {...st} fill="#E8D4A8" /><rect x="7" y="3" width="6" height="4" rx="1" {...st} fill="#fff" /></>; break;
+    case 'cut': g = <><circle cx="6" cy="15" r="2.5" {...st} /><circle cx="14" cy="15" r="2.5" {...st} /><path d="M7 13 L13 3 M13 13 L7 3" {...st} /></>; break;
+    case 'copy': g = <><rect x="3" y="3" width="9" height="11" rx="1" {...st} /><rect x="8" y="7" width="9" height="11" rx="1" {...st} fill="#fff" /></>; break;
+    case 'brush': g = <><rect x="4" y="3" width="10" height="5" rx="1" {...st} fill="#F0B84B" /><path d="M9 8 V12 M9 12 L7 18" {...st} /></>; break;
+    case 'cf': g = <><rect x="2" y="3" width="16" height="14" rx="1.5" {...st} fill="#fff" /><rect x="3" y="4" width="14" height="4" fill="#E8453C" /><rect x="3" y="8" width="14" height="4" fill="#F0B84B" /><rect x="3" y="12" width="14" height="4" fill="#3CB371" /></>; break;
+    case 'table': g = <><rect x="2" y="3" width="16" height="14" {...st} fill="#fff" /><rect x="2" y="3" width="16" height="4" fill="#2F6FE4" stroke="#444" strokeWidth={1.4} /><path d="M2 11 H18 M8 7 V17 M13 7 V17" {...st} /></>; break;
+    case 'styles': g = <><rect x="2" y="4" width="16" height="12" rx="2" {...st} fill="#fff" /><path d="M5 10 H15" {...st} /></>; break;
+    case 'insert': g = <><rect x="3" y="6" width="14" height="10" {...st} fill="#fff" /><path d="M10 2 V8 M7 5 H13" stroke="#217346" strokeWidth={2} /></>; break;
+    case 'delete': g = <><rect x="3" y="6" width="14" height="10" {...st} fill="#fff" /><path d="M7 3 L13 9 M13 3 L7 9" stroke="#C0392B" strokeWidth={2} /></>; break;
+    case 'format': g = <><rect x="3" y="4" width="14" height="12" {...st} fill="#fff" /><path d="M3 9 H17 M9 4 V16" {...st} /></>; break;
+    case 'sum': g = <path d="M15 4 H5 L10 10 L5 16 H15" {...st} stroke="#217346" strokeWidth={2} />; break;
+    case 'fill': g = <><rect x="4" y="3" width="12" height="14" {...st} fill="#fff" /><path d="M10 7 V14 M7 11 L10 14 L13 11" {...st} /></>; break;
+    case 'clear': g = <><path d="M5 14 L11 4 L16 8 L11 16 H7 Z" {...st} fill="#fff" /></>; break;
+    case 'sort': g = <><path d="M5 4 V16 M3 13 L5 16 L7 13" {...st} /><path d="M11 5 H17 M11 9 H15 M11 13 H13" {...st} /></>; break;
+    case 'find': g = <><circle cx="8" cy="8" r="4.5" {...st} fill="#fff" /><path d="M11.5 11.5 L17 17" {...st} strokeWidth={2} /></>; break;
+    case 'al': g = <path d="M3 5 H17 M3 9 H12 M3 13 H17 M3 17 H12" {...st} />; break;
+    case 'ac': g = <path d="M3 5 H17 M6 9 H14 M3 13 H17 M6 17 H14" {...st} />; break;
+    case 'ar': g = <path d="M3 5 H17 M8 9 H17 M3 13 H17 M8 17 H17" {...st} />; break;
+    case 'wrap': g = <><path d="M3 5 H17 M3 10 H13 Q16 10 16 13 Q16 16 13 16 H9" {...st} /><path d="M10 14 L8 16 L10 18" {...st} /></>; break;
+    case 'merge': g = <><rect x="2" y="6" width="16" height="9" {...st} fill="#fff" /><path d="M6 10.5 H14 M12 8.5 L14 10.5 L12 12.5 M8 8.5 L6 10.5 L8 12.5" {...st} /></>; break;
+    case 'dollar': g = <text x="10" y="15" fontSize="14" fontWeight={700} textAnchor="middle" fill="#444">$</text>; break;
+    case 'pct': g = <text x="10" y="15" fontSize="13" fontWeight={700} textAnchor="middle" fill="#444">%</text>; break;
+    case 'comma': g = <text x="10" y="16" fontSize="16" fontWeight={700} textAnchor="middle" fill="#444">,</text>; break;
+    case 'border': g = <><rect x="3" y="3" width="14" height="14" {...st} strokeDasharray="2 2" /><path d="M3 17 H17" stroke="#222" strokeWidth={2} /></>; break;
+    case 'fillc': g = <><path d="M5 11 L10 5 L15 10 L10 15 Z" {...st} fill="#fff" /><rect x="3" y="16" width="14" height="3" fill="#F0B84B" /></>; break;
+    case 'fontc': g = <><text x="10" y="14" fontSize="14" fontWeight={700} textAnchor="middle" fill="#444">A</text><rect x="3" y="16" width="14" height="3" fill="#E0443E" /></>; break;
+    case 'save': g = <><path d="M4 4 H14 L16 6 V16 H4 Z" {...st} fill="#fff" /><rect x="7" y="4" width="5" height="4" {...st} /></>; break;
+    case 'undo': g = <path d="M7 6 L3 10 L7 14 M3 10 H12 Q17 10 17 15" {...st} />; break;
+    case 'redo': g = <path d="M13 6 L17 10 L13 14 M17 10 H8 Q3 10 3 15" {...st} />; break;
+    case 'search': g = <><circle cx="8" cy="8" r="4.5" stroke="#555" strokeWidth={1.6} fill="none" /><path d="M11.5 11.5 L16 16" stroke="#555" strokeWidth={1.8} /></>; break;
+    case 'fx': g = <text x="10" y="15" fontSize="13" fontStyle="italic" fontWeight={600} textAnchor="middle" fill="#555">fx</text>; break;
+  }
+  return <svg width={s} height={s} viewBox="0 0 20 20" style={{ direction: 'ltr' }}>{g}</svg>;
+};

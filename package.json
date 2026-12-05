@@ -1,0 +1,23 @@
+{
+  "name": "exc-l08-conditionallogic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EXC-L08-ConditionalLogic — Excel course lesson 8 (Remotion)",
+  "scripts": {
+    "start": "remotion studio",
+    "build": "remotion render EXC-L08-ConditionalLogic out/exc-l08-conditionallogic.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p --concurrency=4 --timeout=240000",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.250",
+    "@remotion/google-fonts": "4.0.250",
+    "@remotion/renderer": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.3",
+    "typescript": "5.5.4"
+  }
+}
